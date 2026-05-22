@@ -1,0 +1,244 @@
+*{
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+    font-family: Arial, sans-serif;
+
+ }
+
+ body{
+
+    background: #ffffff;
+
+    margin:0;
+
+    overflow:hidden;
+
+ }
+
+ .main{
+
+     height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+ }
+
+ .header {
+
+   height: 65px;
+
+   background: #ff8c00;
+
+   display: flex;
+
+   justify-content: space-between;
+
+   align-items: center;
+
+   padding: 0 25px;
+
+ }
+
+ .logo {
+
+   color: white;
+
+   font-size: 20px;
+
+   font-weight: bold;
+
+ }
+
+ .back-btn{
+
+ background:rgba(255,255,255,0.2);
+
+ color:white;
+
+ border:1px solid rgba(255,255,255,0.6);
+
+ padding: 5px 12px;
+
+ border-radius:15px;
+
+ font-size:13px;
+
+ cursor:pointer;
+
+ }
+
+ .back-btn:hover{
+
+ background:rgba(255,255,255,0.3);
+
+ }
+
+ .error{
+
+    color: red;
+
+    margin-bottom: 10px;
+
+    font-size: 14px;
+
+    text-align: center;
+
+    border-radius: 5px;
+
+    background:#ffe6e6;
+
+    padding: 8px;
+
+ }
+
+ .content{
+
+          flex:1;
+
+          display: flex;
+
+           justify-content: center;
+
+            align-items: center;
+
+           background: #f4f6fb;
+
+ }
+
+ .card{
+
+    background: white;
+
+    padding: 15px 20px;
+
+    width: 480px;
+
+    border-radius: 8px;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+ }
+
+ .card h2{
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+    font-size:20px
+
+ }
+
+ .form-group{
+
+    display: grid;
+
+    grid-template-columns:160px 260px;
+
+    align-items: center;
+
+    margin-bottom: 8px;
+
+ }
+
+ .form-group label{
+
+    font-size:14px;
+
+    color:#555;
+
+ }
+
+ .form-group input,
+
+ .form-group select{
+
+    width:100%;
+
+    padding:10px;
+
+    border:1px solid #dcdcdc;
+
+    border-radius:6px;
+
+    background-color:#f9f9f9;
+
+    font-size:14px;
+
+    outline:none;
+
+ }
+
+ .form-group input:focus,
+
+ .form-group select:focus{
+
+          border-color:#f7b733;
+
+         background-color:#f9f9f9;
+
+ }
+
+ .btn-group{
+
+    text-align: center;
+
+    margin-top: 15px;
+
+ }
+
+ .btn{
+
+    padding: 7px 15px;
+
+    border: none;
+
+    margin: 5px;
+
+    cursor: pointer;
+
+   border-radius:5px;
+
+ }
+
+ .sign{
+
+    background: #f7b733;
+
+    color: white;
+
+ }
+
+ .login{
+
+    background: #ddd;
+
+ }
+
+ .footer {
+
+   background: #ff8c00;
+
+   color: white;
+
+   text-align: center;
+
+   height: 50px;
+
+   display: flex;
+
+   align-items: center;
+
+   justify-content: center;
+
+   margin-top: auto;
+
+ }
+

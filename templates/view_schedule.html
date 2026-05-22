@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>View Schedule</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='view_schedule.css') }}">
+
+</head>
+
+<body>
+
+    <div class="header">
+
+        <div class="logo">🎬 BoxOffice</div>
+
+        <div class="nav">
+
+            <span>Hi,<strong>{{ name }}</strong></span>
+
+            <a href="/tech_admin">Home</a>
+
+            <a href="/logout">Logout</a>
+
+        </div>
+
+    </div>
+
+    <div class="main">
+
+        <div class="sidebar">
+
+            <p class="menu-title">MENU</p>
+
+            <a href="/schedule">🎬 Schedule Movie</a>
+
+            <a href="/delete">🗑️ Delete Schedule</a>
+
+            <a href="/view" class="active">📋 View Schedule</a>
+
+        </div>
+
+        <div class="content">
+
+            <h2>View Schedule</h2>
+
+            <div class="title-line"></div>
+
+            <div class="filter-card">
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+
+                    {% if messages %}
+
+                        {% for category, msg in messages %}
+
+                            <p class="msg {{ category }}">{{ msg }}</p>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                {% endwith %}
+
+                <form method="POST" class="filter-form">
+
+                    <div class="field-group">
+
+                        <label>MOVIE:</label>
+
+                        <select name="movie_name" required>
+
+                            <option value="">Select Movie</option>
+
+                            {% for movie in movies %}
+
+                                <option value="{{ movie[0] }}">{{ movie[0] }}</option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="field-group">
+
+                        <label>THEATER:</label>
+
+                        <select name="theater_name" required>
+
+                            <option value="">Select Theater</option>
+
+                            {% for theater in theaters %}
+
+                                <option value="{{ theater[0] }}">{{ theater[0] }}</option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="field-group">
+
+                        <label>START DATE:</label>
+
+                        <input type="date" name="start_date">
+
+                    </div>
+
+                    <div class="field-group button-group">
+
+                        <button type="submit" class="apply-btn">Apply Filter</button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            {% if schedules %}
+
+            <div class="table-card">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Movie Name</th>
+
+                            <th>Theater Name</th>
+
+                            <th>Start Date</th>
+
+                            <th>End Date</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for row in schedules %}
+
+                        <tr>
+
+                            <td>{{ row[0] }}</td>
+
+                            <td>{{ row[1] }}</td>
+
+                            <td>{{ row[2] }}</td>
+
+                            <td>{{ row[3] }}</td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+
+        Copyright © www.boxoffice.com
+
+    </div>
+
+    <script src="{{ url_for('static', filename='update.js') }}"></script>
+
+</body>
+
+</html>

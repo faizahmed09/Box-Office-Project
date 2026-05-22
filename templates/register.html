@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+   <meta charset="UTF-8">
+
+   <title>BoxOffice Register</title>
+
+   <link rel="stylesheet" href="{{ url_for('static', filename='register.css') }}">
+
+</head>
+
+<body>
+
+<div class="main">
+
+ <div class="header">
+
+     <div class="logo">🎬 BoxOffice</div>
+
+     <a href="/"><button class="back-btn">Back To Login</button></a>
+
+ </div>
+
+ <div class="content">
+
+     <div class="card">
+
+         <h2>Create Account</h2>
+
+         {% with messages = get_flashed_messages() %}
+
+           {% if messages %}
+
+             <p style="color:red; text-align:center;">{{ messages[0] }}</p>
+
+           {% endif %}
+
+         {% endwith %}
+
+         <form method="POST">
+
+         <div class="form-group">
+
+             <label>User Name</label>
+
+             <input type="text" name="username" required>
+
+         </div>
+
+         <div class="form-group">
+
+             <label>Email</label>
+
+             <input type="email" name="email" required>
+
+         </div>
+
+         <div class="form-group">
+
+             <label>Mobile</label>
+
+             <input type="text" name="mobile" required>
+
+         </div>
+
+         <div class="form-group">
+
+             <label>Date of Birth</label>
+
+             <input type="date" name="dob" required>
+
+         </div>
+
+         <div class="form-group">
+
+             <label>Password</label>
+
+             <input type="password" name="password" required>
+
+         </div>
+
+         <div class="form-group">
+
+             <label>Confirm Password</label>
+
+             <input type="password" name="confirm" required>
+
+         </div>
+
+         <div class="form-group">
+
+             <label>Security Question</label>
+
+             <select name="question" required>
+
+                 <option value="">Select</option>
+
+                 <option>What is your favorite food?</option>
+
+                 <option>What was your first pet?</option>
+
+                 <option>What is your favorite book?</option>
+
+                 <option>Which city were you born in?</option>
+
+             </select>
+
+         </div>
+
+         <div class="form-group">
+
+             <label>Security Answer</label>
+
+             <input type="text" name="answer" required>
+
+         </div>
+
+         <div class="btn-group">
+
+             <button type="submit" class="btn sign">Sign Up</button>
+
+             <a href="/"><button type="button" class="btn login">Login</button></a>
+
+         </div>
+
+         </form>
+
+     </div>
+
+ </div>
+
+ <div class="footer">
+
+     Copyright © www.boxoffice.com
+
+ </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='update.js') }}"></script>
+
+</body>
+
+</html>

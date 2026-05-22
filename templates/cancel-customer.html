@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html>
+
+
+ 
+
+<head>
+
+    <title>BoxOffice - Cancel Booking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='cancel-customer.css') }}">
+
+</head>
+
+
+ 
+
+<body>
+
+    <div class="header">
+
+        <div class="logo"><b>🎬 BoxOffice</b></div>
+
+
+ 
+
+        <div class="nav">
+
+            <span>Hi,<strong>{{ name }}</strong></span>
+
+            <a href="/customerhome">Home</a>
+
+            <a href="/logout">Logout</a>
+
+        </div>
+
+    </div>
+
+    <div class="container">
+
+
+ 
+
+        <div class="sidebar">
+
+            <h3>MENU</h3>
+
+            <a href="/viewcs">🎟 View / Book</a>
+
+            <a href="#" class="active">❌ Cancel Booking</a>
+
+            <a href="/history">📜 History</a>
+
+        </div>
+
+        <div class="main">
+
+            <h2>Cancel a Booking</h2>
+
+
+ 
+
+            {% with messages = get_flashed_messages() %}
+
+            {% if messages %}
+
+            {% for message in messages %}
+
+            <div class="flash">{{ message }}</div>
+
+            {% endfor %}
+
+            {% endif %}
+
+            {% endwith %}
+
+            <form method="POST" action="/cancel">
+
+                <table>
+
+                    <tr>
+
+                        <th>Booking ID</th>
+
+                        <th>Movie</th>
+
+                        <th>Theater</th>
+
+                        <th>Language</th>
+
+                        <th>Category</th>
+
+                        <th>Price</th>
+
+                        <th>Booking Date</th>
+
+                        <th>Show Time</th>
+
+                        <th>Tickets</th>
+
+                        <th>Total Amount</th>
+
+                        <th>Select</th>
+
+                    </tr>
+
+                    {% for row in bookings %}
+
+                    <tr>
+
+                        <td>{{row[0]}}</td>
+
+                        <td>{{row[1]}}</td>
+
+                        <td>{{row[2]}}</td>
+
+                        <td>{{row[3]}}</td>
+
+                        <td>{{row[4]}}</td>
+
+                        <td>₹{{row[5]}}</td>
+
+                        <td>{{row[6]}}</td>
+
+                        <td>{{row[7]}}</td>
+
+                        <td>{{row[8]}}</td>
+
+                        <td>₹{{row[9]}}</td>
+
+                        <td>
+
+                            <input type="radio" name="booking" value="{{row[0]}}">
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+                <br>
+
+                <button type="submit" class="cancel-btn">
+
+                    ❌ Cancel Selected Booking
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+
+        Copyright © www.boxoffice.com
+
+    </div>
+
+    <script src="{{ url_for('static', filename='update.js') }}"></script>
+
+</body>
+
+
+ 
+
+</html>

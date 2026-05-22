@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>View & Book Movies</title>
+
+</head>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='view-customer.css') }}">
+
+<body>
+
+    <div class="header">
+
+        <div class="logo">🎬 BoxOffice</div>
+
+        <div class="nav">
+
+            <span>Hi,<strong>{{ name }}</strong></span>
+
+            <a href="/customerhome">Home</a>
+
+            <a href="/logout">Logout</a>
+
+        </div>
+
+    </div>
+
+    <div class="container">
+
+        <div class="sidebar">
+
+            <h3>MENU</h3>
+
+            <a class="active">🎬 View / Book</a>
+
+            <a href="/cancel">❌ Cancel Booking</a>
+
+            <a href="/history">📜 History</a>
+
+        </div>
+
+        <div class="main">
+
+            <h2>View & Book Movies</h2>
+
+            {% with messages = get_flashed_messages() %}
+
+            {% if messages %}
+
+            {% for msg in messages %}
+
+            <div class="flash">{{ msg }}</div>
+
+            {% endfor %}
+
+            {% endif %}
+
+            {% endwith %}
+
+            <form method="POST">
+
+                <table>
+
+                    <tr>
+
+                        <th>Movie</th>
+
+                        <th>Theater</th>
+
+                        <th>Language</th>
+
+                        <th>Category</th>
+
+                        <th>Seats Available</th>
+
+                        <th>Price / Ticket</th>
+
+                        <th>Select</th>
+
+                    </tr>
+
+                    {% for m in movies %}
+
+                    <tr>
+
+                        <td>{{m[0]}}</td>
+
+                        <td>{{m[1]}}</td>
+
+                        <td>{{m[2]}}</td>
+
+                        <td>{{m[3]}}</td>
+
+                        <td>{{m[4]}}</td>
+
+                        <td>₹{{m[5]}}</td>
+
+                        <td>
+
+                            <input type="radio" name="movie_id" value="{{m[0]}}">
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+                <div class="booking">
+
+                    <div>
+
+                        <label>Date</label><br>
+
+                        <input type="date" name="date" required>
+
+                    </div>
+
+                    <div>
+
+                        <label>Show Time</label><br>
+
+                        <select name="time">
+
+                            <option>10AM to 1PM</option>
+
+                            <option>2PM to 5PM</option>
+
+                            <option>6PM to 9PM</option>
+
+                        </select>
+
+                    </div>
+
+                    <div>
+
+                        <label>No. of Tickets</label><br>
+
+                        <input type="number" name="tickets" min="1" max="100">
+
+                    </div>
+
+                    <div class="btn-box">
+
+                        <button type="submit">🎟 Book Now</button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+
+        Copyright © www.boxoffice.com
+
+    </div>
+
+    <script src="{{ url_for('static', filename='update.js') }}"></script>
+
+</body>
+
+</html>

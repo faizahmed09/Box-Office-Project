@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Delete Movie</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='deletemovie.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+
+            <div class="logo">🎬 BoxOffice</div>
+
+            <div class="nav">
+
+                <span>Hi, <strong>{{name}}</strong></span>
+
+                <a href="/adminhome">Home</a>
+
+                <a href="/logout">Logout</a>
+
+            </div>
+
+        </div>
+
+        <div class="main">
+
+            <div class="sidebar">
+
+                <p>MENU</p>
+
+                <a href="/addmovie">🎬 Add Movie</a>
+
+                <a href="/deletemovie" class="active">🗑 Delete Movie</a>
+
+                <a href="/viewmovie">📄 View Movie</a>
+
+                <a href="/addtheater">🎭 Add Theater</a>
+
+                <a href="/viewtheater">👁 View Theater</a>
+
+            </div>
+
+            <div class="content">
+
+                <h2>Delete Movie</h2>
+
+                <div class="underline"></div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                {% for category, message in messages %}
+
+                <div class="flash-msg {{ category }}">{{ message }}</div>
+
+                {% endfor %}
+
+                {% endif %}
+
+                {% endwith %}
+
+                <form method="POST">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Movie</th>
+
+                                <th>Language</th>
+
+                                <th>Category</th>
+
+                                <th>Release Date</th>
+
+                                <th>Select</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for movie in movies %}
+
+                            <tr>
+
+                                <td>{{ movie[0] }}</td>
+
+                                <td>{{ movie[1] }}</td>
+
+                                <td>{{ movie[2] }}</td>
+
+                                <td>{{ movie[3] }}</td>
+
+                                <td>
+
+                                    <input type="radio" name="movie_name" value="{{ movie[0] }}">
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                    <button class="delete-btn">
+
+                        🗑 Delete Selected
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+
+            Copyright © www.boxoffice.com
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='update.js') }}"></script>
+
+</body>
+
+</html>

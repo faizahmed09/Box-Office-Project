@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+   <title>Booking History</title>
+
+
+ 
+
+   <link rel="stylesheet" href="{{ url_for('static', filename='history-customer.css') }}">
+
+</head>
+
+<body>
+
+    <div class="header">
+
+        <div class="logo">🎬 BoxOffice</div>
+
+        <div class="nav">
+
+            <span>Hi,<strong>{{ name }}</strong></span>
+
+            <a href="/customerhome">Home</a>
+
+            <a href="/logout">Logout</a>
+
+        </div>
+
+     </div>
+
+   <div class="container">
+
+       <div class="sidebar">
+
+           <h4>MENU</h4>
+
+           <a href="/viewcs">🎟 View / Book</a>
+
+           <a href="/cancel">❌ Cancel Booking</a>
+
+           <a href="/history" class="active">📜 History</a>
+
+       </div>
+
+       <div class="main">
+
+           <h2>Booking History</h2>
+
+           {% if data %}
+
+           <table>
+
+               <tr>
+
+                   <th>ID</th>
+
+                   <th>Movie</th>
+
+                   <th>Theater</th>
+
+                   <th>Language</th>
+
+                   <th>Category</th>
+
+                   <th>Price</th>
+
+                   <th>Date</th>
+
+                   <th>Time</th>
+
+                   <th>Tickets</th>
+
+                   <th>Total</th>
+
+                   <th>Status</th>
+
+               </tr>
+
+
+ 
+
+               {% for row in data %}
+
+               <tr>
+
+                   <td>{{row[0]}}</td>
+
+                   <td>{{row[1]}}</td>
+
+                   <td>{{row[2]}}</td>
+
+                   <td>{{row[3]}}</td>
+
+                   <td>{{row[4]}}</td>
+
+                   <td>₹{{row[5]}}</td>
+
+                   <td>{{row[6]}}</td>
+
+                   <td>{{row[7]}}</td>
+
+                   <td>{{row[8]}}</td>
+
+                   <td>₹{{row[9]}}</td>
+
+
+ 
+
+                   <td>
+
+                       {% if row[10] == 'Booked' %}
+
+                           <span class="booked">Booked</span>
+
+                       {% else %}
+
+                           <span class="cancelled">Cancelled</span>
+
+                       {% endif %}
+
+                   </td>
+
+               </tr>
+
+               {% endfor %}
+
+           </table>
+
+           {% else %}
+
+               <p>No booking history found.</p>
+
+               <a href="/viewcs">Book Movie</a>
+
+           {% endif %}
+
+       </div>
+
+   </div>
+
+   <div class="footer">
+
+       Copyright © www.boxoffice.com
+
+   </div>
+
+</body>
+
+</html>

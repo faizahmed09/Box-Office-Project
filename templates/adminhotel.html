@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Admin Home</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+
+            <div class="logo">🎬 BoxOffice</div>
+
+            <div class="nav">
+
+                <span>Hi, <strong>{{name}}</strong></span>
+
+                <a href="/adminhome">Home</a>
+
+                <a href="/logout">Logout</a>
+
+            </div>
+
+        </div>
+
+        <div class="main">
+
+            <div class="sidebar">
+
+                <p>MENU</p>
+
+                <a href="/addmovie">🎬 Add Movie</a>
+
+                <a href="/deletemovie">🗑 Delete Movie</a>
+
+                <a href="/viewmovie">📄 View Movie</a>
+
+                <a href="/addtheater">🎭 Add Theater</a>
+
+                <a href="/viewtheater">👁 View Theater</a>
+
+            </div>
+
+            <div class="content">
+
+                <h1>BoxOffice Admin Panel 🎬</h1>
+
+                <p>Hi <strong>{{name}}!</strong> Manage movies and theaters below.</p>
+
+                <div class="cards">
+
+                    <div class="card">🎬<br><br>Add Movie</div>
+
+                    <div class="card">🗑<br><br>Delete Movie</div>
+
+                    <div class="card">📄<br><br>View Movie</div>
+
+                    <div class="card">🏛<br><br>Add Theater</div>
+
+                    <div class="card">👁<br><br>View Theater</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+
+            Copyright © www.boxoffice.com
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

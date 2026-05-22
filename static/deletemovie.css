@@ -1,0 +1,357 @@
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+  }
+
+  html, body {
+
+    height: 100%;
+
+  }
+
+  body {
+
+    background: #f5f5f5;
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-height: 100vh;
+
+    overflow: auto;
+
+  }
+
+  .container {
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+  }
+
+  .header {
+
+    height: 65px;
+
+    background: #ff8c00;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 0 25px;
+
+  }
+
+  .logo {
+
+    color: white;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+  }
+
+  .nav {
+
+    display: flex;
+
+    gap: 20px;
+
+    align-items: center;
+
+  }
+
+  .nav a {
+
+    background: rgba(255, 255, 255, 0.15);
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    padding: 8px 18px;
+
+    border-radius: 20px;
+
+  }
+
+  .nav span {
+
+    color: white;
+
+    font-size: 14px;
+
+  }
+
+  .main {
+
+    display: flex;
+
+    flex: 1;
+
+    overflow: hidden;
+
+  }
+
+  .sidebar {
+
+    width: 220px;
+
+    background: linear-gradient(to bottom, #1f2432, #0f1219);
+
+    padding-top: 20px;
+
+    flex-shrink: 0;
+
+  }
+
+  .sidebar p {
+
+    color: #777;
+
+    font-size: 11px;
+
+    padding-left: 22px;
+
+    margin-bottom: 12px;
+
+    letter-spacing: 2px;
+
+  }
+
+  .sidebar a {
+
+    display: block;
+
+    padding: 15px 22px;
+
+    color: #ddd;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    transition: 0.3s;
+
+  }
+
+  .sidebar a:hover {
+
+    background: #2c2c2c;
+
+    color: #d8891f;
+
+  }
+
+  .sidebar .active {
+
+    background: #2c2c2c;
+
+    color: #d8891f;
+
+    border-left: 4px solid #ff8c00;
+
+  }
+
+  .content {
+
+    flex: 1;
+
+    background: #fafafa;
+
+    padding: 35px 45px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    overflow-y: auto;
+
+  }
+
+  .content h2 {
+
+    font-size: 24px;
+
+    color: #444;
+
+  }
+
+  .underline {
+
+    width: 100px;
+
+    height: 5px;
+
+    background: #d8891f;
+
+    margin: 8px 0 20px;
+
+    display: block;
+
+  }
+
+  .flash-msg {
+
+    padding: 10px 14px;
+
+    margin-bottom: 20px;
+
+    font-size: 13px;
+
+    border-radius: 4px;
+
+    display: inline-block;
+
+  }
+
+  .flash-msg.success {
+
+    background: #d4edda;
+
+    color: #155724;
+
+  }
+
+  .flash-msg.error {
+
+    background: #f8d7da;
+
+    color: #721c24;
+
+  }
+
+  form {
+
+    width: 100%;
+
+  }
+
+  table {
+
+    width: 100%;
+
+    background: #fff;
+
+    border-collapse: collapse;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+    margin-top: 10px;
+
+    margin-bottom: 20px;
+
+  }
+
+  th {
+
+    background: #ff8c00;
+
+    color: white;
+
+    padding: 14px;
+
+    text-align: center;
+
+    font-size: 15px;
+
+  }
+
+  td {
+
+    padding: 14px;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    color: #555;
+
+    border-bottom: 1px solid #eee;
+
+  }
+
+  tr:hover {
+
+    background: #f9f9f9;
+
+  }
+
+  input[type="radio"] {
+
+    transform: scale(1.2);
+
+    cursor: pointer;
+
+  }
+
+  .delete-btn {
+
+    background: red;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 4px;
+
+    cursor: pointer;
+
+    width: 150px;
+
+    height: 42px;
+
+    font-size: 14px;
+
+  }
+
+  .delete-btn:hover {
+
+    background: #e07b00;
+
+  }
+
+  .footer {
+
+    background: #ff8c00;
+
+    color: white;
+
+    text-align: center;
+
+    height: 50px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-top: auto;
+
+  }

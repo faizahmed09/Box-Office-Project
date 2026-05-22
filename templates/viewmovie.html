@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>View Movies</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='viewmovie.css') }}">
+
+</head>
+
+<body>
+
+    <div class="topbar">
+
+        <div class="logo">🎬 BoxOffice</div>
+
+        <div class="top-links">
+
+            <span>Hi, <strong>{{name}}</strong></span>
+
+            <a href="/adminhome">Home</a>
+
+            <a href="/logout">Logout</a>
+
+        </div>
+
+    </div>
+
+    <div class="main-container">
+
+        <div class="sidebar">
+
+            <div class="menu-title">MENU</div>
+
+            <a href="/addmovie">🎬 Add Movie</a>
+
+            <a href="/deletemovie">🗑 Delete Movie</a>
+
+            <a href="/viewmovie" class="active">📄 View Movie</a>
+
+            <a href="/addtheater">🎭 Add Theater</a>
+
+            <a href="/viewtheater">👁 View Theater</a>
+
+        </div>
+
+        <div class="content">
+
+            <div class="title-box"></div>
+
+            <h2>View Movies</h2>
+
+            <div class="underline"></div>
+
+            <div class="view-box">
+
+                <div class="filter-labels">
+
+                    <div>MOVIE</div>
+
+                    <div>LANGUAGE</div>
+
+                    <div>CATEGORY</div>
+
+                    <div>RELEASE DATE</div>
+
+                    <div></div>
+
+                </div>
+
+                <form method="POST" class="filter-box">
+
+                    <select name="movie_name">
+
+                        <option value="">--Select Movie--</option>
+
+                        {% for m in movie_names %}
+
+                        <option value="{{m}}">{{m}}</option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <select name="language">
+
+                        <option value="">--Select Language--</option>
+
+                        <option>English</option>
+
+                        <option>Hindi</option>
+
+                        <option>Kannada</option>
+
+                        <option>Tamil</option>
+
+                        <option>Telugu</option>
+
+                        <option>Malayalam</option>
+
+                    </select>
+
+                    <select name="category">
+
+                        <option value="">--Select Category--</option>
+
+                        <option>Comedy</option>
+
+                        <option>Action</option>
+
+                        <option>Horror</option>
+
+                    </select>
+
+                    <input type="date" name="release_date">
+
+                    <button class="orange-btn">Apply Filter</button>
+
+                </form>
+
+                </div>
+
+                {% with messages = get_flashed_messages() %}
+
+                {% if messages %}
+
+                {% for message in messages %}
+
+                <div class="flash-msg">{{ message }}</div>
+
+                {% endfor %}
+
+                {% endif %}
+
+                {% endwith %}
+
+                <table>
+
+                    <tr>
+
+                        <th>Movie</th>
+
+                        <th>Language</th>
+
+                        <th>Category</th>
+
+                        <th>Release Date</th>
+
+                    </tr>
+
+                    {% for m in movies %}
+
+                    <tr>
+
+                        <td>{{m[0]}}</td>
+
+                        <td>{{m[1]}}</td>
+
+                        <td>{{m[2]}}</td>
+
+                        <td>{{m[3]}}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+            </div>
+
+        </div>
+
+    <div class="footer">
+
+        Copyright © www.boxoffice.com
+
+    </div>
+
+    <script src="{{ url_for('static', filename='update.js') }}"></script>
+
+</body>
+
+</html>

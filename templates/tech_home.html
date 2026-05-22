@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Tech Admin Home</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='tech_home.css') }}">
+
+</head>
+
+<body>
+
+    <div class="header">
+
+        <div class="logo">🎬 BoxOffice</div>
+
+        <div class="nav">
+
+            <span>Hi,<strong>{{ name }}</strong></span>
+
+            <a href="/tech_admin">Home</a>
+
+            <a href="/logout">Logout</a>
+
+        </div>
+
+    </div>
+
+    <div class="main">
+
+        <div class="sidebar">
+
+            <p>MENU</p>
+
+            <a href="/schedule">🎬 Schedule Movie</a>
+
+            <a href="/delete">🗑️ Delete Schedule</a>
+
+            <a href="/view"> 📋 View Schedule</a>
+
+        </div>
+
+        <div class="content">
+
+            <h2 style="color: orange;">BoxOffice Welcomes You 🎉</h2>
+
+            <p>Hi <strong>{{ name }}</strong>! Manage your schedules below.</p>
+
+            <div class="cards">
+
+                <div class="card-box" onclick="location.href='/schedule'">
+
+                    🎬
+
+                    <p>Schedule Movie</p>
+
+                </div>
+
+                <div class="card-box" onclick="location.href='/delete'">
+
+                    🗑️
+
+                    <p>Delete Schedule</p>
+
+                </div>
+
+                <div class="card-box" onclick="location.href='/view'">
+
+                    📋
+
+                    <p>View Schedule</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+
+        Copyright © www.boxoffice.com
+
+    </div>
+
+</body>
+
+</html>

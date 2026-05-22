@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Add Movie</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='addmovie.css') }}">
+
+</head>
+
+<body>
+
+<div class="topbar">
+
+    <div class="logo">🎬 BoxOffice</div>
+
+    <div class="top-links">
+
+        <span>Hi, <strong>{{name}}</strong></span>
+
+        <a href="/adminhome">Home</a>
+
+        <a href="/logout">Logout</a>
+
+    </div>
+
+</div>
+
+<div class="main-container">
+
+    <div class="sidebar">
+
+        <div class="menu-title">MENU</div>
+
+        <a href="/addmovie" class="active">🎬 Add Movie</a>
+
+        <a href="/deletemovie">🗑 Delete Movie</a>
+
+        <a href="/viewmovie">📄 View Movie</a>
+
+        <a href="/addtheater">🎭 Add Theater</a>
+
+        <a href="/viewtheater">👁 View Theater</a>
+
+    </div>
+
+    <div class="content">
+
+        <h2>Add Movie</h2>
+
+        <div class="underline"></div>
+
+        <div class="form-box">
+
+            {% with messages = get_flashed_messages() %}
+
+                {% if messages %}
+
+                    {% for message in messages %}
+
+                        <div class="flash-msg">{{ message }}</div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+            <form method="POST" action="/addmovie" autocomplete="off">
+
+                <div class="form-row">
+
+                    <label>Movie Name:</label>
+
+                    <input type="text" name="movie_name" autocomplete="off">
+
+                </div>
+
+                <div class="form-row">
+
+                    <label>Language:</label>
+
+                    <select name="language" autocomplete="off">
+
+                        <option>English</option>
+
+                        <option>Hindi</option>
+
+                        <option>Kannada</option>
+
+                        <option>Tamil</option>
+
+                        <option>Telugu</option>
+
+                        <option>Malayalam</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-row">
+
+                    <label>Category:</label>
+
+                    <select name="category" autocomplete="off">
+
+                        <option>Comedy</option>
+
+                        <option>Action</option>
+
+                        <option>Horror</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-row">
+
+                    <label>Release Date:</label>
+
+                    <input type="date" name="release_date" autocomplete="off">
+
+                </div>
+
+                <div class="btn-row">
+
+                    <button type="submit" class="orange-btn">Add Movie</button>
+
+                    <button type="reset" class="gray-btn">Reset</button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+
+    Copyright © www.boxoffice.com
+
+</div>
+
+<script src="{{ url_for('static', filename='update.js') }}"></script>
+
+</body>
+
+</html>

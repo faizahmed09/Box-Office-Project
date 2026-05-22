@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Add Movie</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='addtheater.css') }}">
+
+</head>
+
+<body>
+
+<div class="topbar">
+
+    <div class="logo">🎬 BoxOffice</div>
+
+    <div class="top-links">
+
+        <span>Hi, <strong>{{name}}</strong></span>
+
+        <a href="/adminhome">Home</a>
+
+        <a href="/logout">Logout</a>
+
+    </div>
+
+</div>
+
+<div class="main-container">
+
+    <div class="sidebar">
+
+        <div class="menu-title">MENU</div>
+
+        <a href="/addmovie">🎬 Add Movie</a>
+
+        <a href="/deletemovie">🗑 Delete Movie</a>
+
+        <a href="/viewmovie">📄 View Movie</a>
+
+        <a href="/addtheater" class="active">🎭 Add Theater</a>
+
+        <a href="/viewtheater">👁 View Theater</a>
+
+    </div>
+
+    <div class="content">
+
+        <h2>Add Theater</h2>
+
+        <div class="underline"></div>
+
+        <div class="form-box">
+
+            {% with messages = get_flashed_messages() %}
+
+                {% if messages %}
+
+                    {% for message in messages %}
+
+                        <div class="flash-msg">{{ message }}</div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+            <form method="POST" action="/addtheater" autocomplete="off">
+
+                <div class="form-row">
+
+                    <label>Theater Name:</label>
+
+                    <input type="text" name="theater_name" autocomplete="off">
+
+                </div>
+
+                <div class="form-row">
+
+                    <label>Owner Email:</label>
+
+                    <input type="email" name="owner_email" autocomplete="off">
+
+                </div>
+
+                <div class="form-row">
+
+                    <label>Show Time:</label>
+
+                    <select name="show_time">
+
+                        <option>10AM to 1PM</option>
+
+                        <option>2PM to 5PM</option>
+
+                        <option>6PM to 9PM</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-row">
+
+                    <label>Total Seat Capacity:</label>
+
+                    <input type="number" name="capacity" autocomplete="off">
+
+                </div>
+
+                <div class="form-row">
+
+                    <label>Price Per Ticket:</label>
+
+                    <input type="number" name="price" autocomplete="off">
+
+                </div>
+
+                <div class="btn-row">
+
+                    <button type="submit" class="orange-btn">Add Movie</button>
+
+                    <button type="reset" class="gray-btn">Reset</button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+
+    Copyright © www.boxoffice.com
+
+</div>
+
+<script src="{{ url_for('static', filename='update.js') }}"></script>
+
+</body>
+
+</html>

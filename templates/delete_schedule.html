@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+   <title>Delete Schedule</title>
+
+   <link rel="stylesheet" href="{{ url_for('static', filename='delete_schedule.css') }}">
+
+</head>
+
+<body>
+
+
+ 
+
+   <div class="header">
+
+       <div class="logo">🎬 BoxOffice</div>
+
+       <div class="nav">
+
+        <span>Hi,<strong>{{ name }}</strong></span>
+
+        <a href="/tech_admin">Home</a>
+
+        <a href="/logout">Logout</a>
+
+    </div>
+
+   </div>
+
+
+ 
+
+   <div class="main">
+
+       <div class="sidebar">
+
+           <p class="menu-title">MENU</p>
+
+           <a href="/schedule">🎬 Schedule Movie</a>
+
+           <a href="/delete" class="active">🗑️ Delete Schedule</a>
+
+           <a href="/view">📋 View Schedule</a>
+
+       </div>
+
+
+ 
+
+       <div class="content">
+
+           <h2>Delete Schedule</h2>
+
+           <div class="title-line"></div>
+
+
+ 
+
+           <div class="form-card">
+
+
+ 
+
+               {% with messages = get_flashed_messages(with_categories=true) %}
+
+                   {% if messages %}
+
+                       {% for category, msg in messages %}
+
+                           <p class="msg {{ category }}">{{ msg }}</p>
+
+                       {% endfor %}
+
+                   {% endif %}
+
+               {% endwith %}
+
+
+ 
+
+               <form method="POST">
+
+                   <div class="row">
+
+                       <label>Movie Name:</label>
+
+                       <select name="movie_name">
+
+                           <option value="">Select Movie</option>
+
+                           {% for movie in movies %}
+
+                               <option value="{{ movie[0] }}">{{ movie[0] }}</option>
+
+                           {% endfor %}
+
+                       </select>
+
+                   </div>
+
+
+ 
+
+                   <div class="row">
+
+                       <label>Theater Name:</label>
+
+                       <select name="theater_name">
+
+                           <option value="">Select Theater</option>
+
+                           {% for theater in theaters %}
+
+                               <option value="{{ theater[0] }}">{{ theater[0] }}</option>
+
+                           {% endfor %}
+
+                       </select>
+
+                   </div>
+
+
+ 
+
+                   <div class="row">
+
+                       <label>Start Date:</label>
+
+                       <input type="date" name="start_date">
+
+                   </div>
+
+
+ 
+
+                   <div class="button-row">
+
+                       <button type="submit" class="delete-btn">Delete Schedule</button>
+
+                   </div>
+
+               </form>
+
+
+ 
+
+           </div>
+
+       </div>
+
+   </div>
+
+
+ 
+
+   <div class="footer">
+
+       Copyright © www.boxoffice.com
+
+   </div>
+
+   <script src="{{ url_for('static', filename='update.js') }}"></script>
+
+</body>
+
+</html>
